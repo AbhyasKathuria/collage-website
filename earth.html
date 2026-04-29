@@ -1,0 +1,214 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Earth</title>
+    <style>
+        /* General reset and base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+            background-color: #0a0a0a;
+        }
+
+        /* Background Video Styling */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.3);
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            background-color: rgba(10, 10, 10, 0.9);
+            transform: translateY(-100%);
+            animation: slideDown 1s forwards;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            color: #ff6600;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #ff6600; }
+            to { text-shadow: 0 0 20px #ffcc00, 0 0 30px #ff6600; }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .hero h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .earth-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: url("earth.png") no-repeat center/cover;
+            border: 2px solid #ff6600;
+            border-radius: 50%;
+            animation: rotate 10s infinite linear, fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Facts Section */
+        .facts, .unknown-facts {
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in-out 0.5s forwards;
+        }
+
+        .fact-card {
+            display: inline-block;
+            width: 200px;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #ffcc00;
+            transition: transform 0.3s, background-color 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-in-out forwards;
+        }
+
+        .fact-card:nth-child(1) { animation-delay: 0.2s; }
+        .fact-card:nth-child(2) { animation-delay: 0.4s; }
+        .fact-card:nth-child(3) { animation-delay: 0.6s; }
+        .fact-card:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fact-card:hover {
+            background-color: #333;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(10, 10, 10, 0.9);
+            transform: translateY(100%);
+            animation: slideUp 1s forwards 0.5s;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin: 0 10px;
+            color: #ff6600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffcc00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video class="background-video" autoplay loop muted>
+        <source src="planetx.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header>
+        <div class="logo">🌌 Space Explorer</div>
+        <h1>Planet Earth</h1>
+    </header>
+
+    <section class="hero">
+        <h2>Earth: Our home with endless discoveries.</h2>
+        <div class="earth-image"></div>
+    </section>
+
+    <section class="facts">
+        <h3>Quick Facts</h3>
+        <div class="fact-card">Distance from Sun: 149.6 million km</div>
+        <div class="fact-card">Diameter: 12,742 km</div>
+        <div class="fact-card">Temperature Range: -88°C to 58°C</div>
+        <div class="fact-card">Atmosphere: Nitrogen, Oxygen, Argon, and trace gases</div>
+    </section>
+
+    <section class="unknown-facts">
+        <h3>Unknown Facts</h3>
+        <div class="fact-card">Unique Liquid Water: Earth is the only planet known to have large amounts of liquid water on its surface.</div>
+        <div class="fact-card">Magnetic Shield: Earth’s magnetic field protects it from harmful solar radiation.</div>
+        <div class="fact-card">Diverse Ecosystems: Earth supports millions of species, making it incredibly biodiverse.</div>
+    </section>
+
+    <footer>
+        <p>Explore More</p>
+        <div class="social-icons">
+            <a href="home.html">🌐</a>
+            <a href="about us.html">📱</a>
+            <a href="game.html">🚀</a>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive fact card effect
+        document.querySelectorAll('.fact-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('expanded');
+                if (card.classList.contains('expanded')) {
+                    card.style.backgroundColor = '#ff6600';
+                    card.style.color = '#0a0a0a';
+                } else {
+                    card.style.backgroundColor = '#1a1a1a';
+                    card.style.color = '#ffcc00';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

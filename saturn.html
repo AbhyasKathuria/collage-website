@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Saturn</title>
+    <style>
+        /* General reset and base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Video Styling */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.5); /* Dims the background video */
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            background-color: rgba(10, 10, 10, 0.9); /* To improve text visibility */
+            animation: slideIn 1s ease-out;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            color: #ff6600;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        .hero h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .saturn-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: url("saturn.png") no-repeat center/cover;
+            border: 2px solid #ff6600;
+            border-radius: 50%;
+            animation: rotate 10s infinite linear;
+            transform-origin: center;
+            opacity: 0;
+            animation: fadeIn 2s forwards, rotate 10s infinite linear;
+        }
+
+        /* Animation for rotating image */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Facts Section */
+        .facts, .unknown-facts {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fact-card {
+            display: inline-block;
+            width: 200px;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #ffcc00;
+            transition: transform 0.3s, background-color 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+
+        .fact-card:hover {
+            background-color: #333;
+            transform: scale(1.05);
+        }
+
+        .fact-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .fact-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .fact-card:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .fact-card:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(10, 10, 10, 0.9); /* To improve text visibility */
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin: 0 10px;
+            color: #ff6600;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffcc00;
+            transform: scale(1.2);
+        }
+
+        /* Animation for expanding cards */
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video class="background-video" autoplay loop muted>
+        <source src="planetx.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header>
+        <div class="logo">🌌 Space Explorer</div>
+        <h1>Planet Saturn</h1>
+    </header>
+
+    <section class="hero">
+        <h2>Saturn: Known for its iconic, shimmering rings.</h2>
+        <div class="saturn-image"></div>
+    </section>
+
+    <section class="facts">
+        <h3>Quick Facts</h3>
+        <div class="fact-card">Distance from Sun: 1.4 billion km</div>
+        <div class="fact-card">Diameter: 116,460 km</div>
+        <div class="fact-card">Atmosphere: Hydrogen, helium, with traces of ammonia and methane</div>
+    </section>
+
+    <section class="unknown-facts">
+        <h3>Unknown Facts</h3>
+        <div class="fact-card">Spectacular Rings: Saturn’s rings are made of ice and rock particles and are the most extensive ring system.</div>
+        <div class="fact-card">Low Density: Saturn is the only planet less dense than water.</div>
+        <div class="fact-card">Hexagonal Storm: A unique, hexagon-shaped storm is present at Saturn’s north pole.</div>
+    </section>
+
+    <footer>
+        <p>Explore More</p>
+        <div class="social-icons">
+            <a href="home.html">🌐</a>
+            <a href="about us.html">📱</a>
+            <a href="game.html">🚀</a>
+        </div>
+    </footer>
+
+    <script>
+        // Example of adding interactivity to fact cards
+        document.querySelectorAll('.fact-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('expanded');
+                if (card.classList.contains('expanded')) {
+                    card.style.backgroundColor = '#ff6600';
+                    card.style.color = '#0a0a0a';
+                } else {
+                    card.style.backgroundColor = '#1a1a1a';
+                    card.style.color = '#ffcc00';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

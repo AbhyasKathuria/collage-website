@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket Launch Game</title>
+    <style>
+        /* Resetting default styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Body Styling with Background Image */
+        body {
+            background: url("sp\ \(1\).jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Countdown Text Styling with Background */
+        .countdown, .launched {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding: 20px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        /* Rocket Styling */
+        .rocket {
+            width: 100px;
+            height: 200px;
+            background: url("rocket.png") no-repeat center center;
+            background-size: cover;
+            margin: 0 auto;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        /* Mission Failed Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(255, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 2em;
+            font-weight: bold;
+            animation: popupAnim 1s ease-out;
+        }
+
+        @keyframes popupAnim {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* Animation for successful rocket launch */
+        .launch {
+            animation: launchAnim 3s ease-in-out forwards;
+        }
+
+        @keyframes launchAnim {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-500px); opacity: 0; }
+        }
+
+        /* Instructions text */
+        .instructions {
+            font-size: 1.2em;
+            color: #fff;
+            margin-top: 30px;
+        }
+
+        /* Home Button Styling (Small and at the Top-Left) */
+        .home-button {
+            font-size: 1em;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .home-button:hover {
+            background-color: #218838;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Home Button -->
+    <a href="home.html" class="home-button">Home</a>
+
+    <!-- Countdown Display -->
+    <div class="countdown" id="countdown">10</div>
+
+    <!-- Rocket Display -->
+    <div class="rocket" id="rocket"></div>
+
+    <!-- Mission Failed Popup -->
+    <div class="popup" id="popup">Mission Failed!</div>
+
+    <!-- Launched Text -->
+    <div class="launched" id="launched" style="display: none;">Launched!</div>
+
+    <!-- Instructions -->
+    <div class="instructions">Press Spacebar after the countdown to launch the rocket!</div>
+
+    <script>
+        // Variables for countdown, rocket, popup
+        let countdown = document.getElementById("countdown");
+        let rocket = document.getElementById("rocket");
+        let popup = document.getElementById("popup");
+        let launched = document.getElementById("launched");
+        let countdownNumber = 10;
+        let countdownTimer;
+
+        // Countdown function
+        function startCountdown() {
+            countdownTimer = setInterval(function() {
+                countdownNumber--;
+                countdown.innerText = countdownNumber;
+                if (countdownNumber === 0) {
+                    clearInterval(countdownTimer);
+                    startRocketLaunch();
+                }
+            }, 1000);
+        }
+
+        // Start rocket launch process when countdown reaches zero
+        function startRocketLaunch() {
+            rocket.style.opacity = 1; // Show the rocket
+            setTimeout(function() {
+                document.addEventListener("keydown", handleSpacebar); // Wait for spacebar keydown
+                setTimeout(function() {
+                    if (!rocket.classList.contains("launch")) { 
+                        showMissionFailed(); // Show mission failed if spacebar isn't pressed
+                    }
+                }, 500); // Give user 0.5 second after countdown ends
+            }, 500); // Wait 0.5 seconds after countdown to begin allowing spacebar press
+        }
+
+        // Handle Spacebar press
+        function handleSpacebar(event) {
+            if (event.key === " " || event.key === "Spacebar") {
+                rocket.classList.add("launch"); // Start rocket launch animation
+                launched.style.display = "inline-block"; // Show "Launched!" text
+                document.removeEventListener("keydown", handleSpacebar); // Remove listener
+                countdown.innerText = "Launched!";
+            }
+        }
+
+        // Show Mission Failed popup
+        function showMissionFailed() {
+            popup.style.display = "block";
+            setTimeout(function() {
+                popup.style.display = "none"; // Hide popup after 3 seconds
+                resetGame();
+            }, 3000);
+        }
+
+        // Reset the game for another attempt
+        function resetGame() {
+            countdownNumber = 10;
+            countdown.innerText = countdownNumber;
+            rocket.style.opacity = 0; // Hide rocket
+            rocket.classList.remove("launch"); // Remove launch animation
+            launched.style.display = "none"; // Hide "Launched!" text
+            startCountdown();
+        }
+
+        // Start the countdown when the page loads
+        window.onload = startCountdown;
+    </script>
+
+</body>
+</html>

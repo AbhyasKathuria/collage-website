@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the Planets - SpaceX</title>
+    <style>
+        /* Basic Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'San Francisco', Arial, sans-serif;
+            color: #fff;
+            background-color: #000;
+            overflow-x: hidden;
+        }
+
+        /* Transparent Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #fff;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .header a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .header a:hover {
+            color: #ffcc00;
+        }
+
+        /* Glowing Logo */
+        .logo img {
+            height: 35px;
+            width: 100px;
+            filter: drop-shadow(0 0 10px #ffcc00);
+            transition: filter 0.3s ease;
+        }
+
+        .logo img:hover {
+            filter: drop-shadow(0 0 20px #ffcc00);
+        }
+
+        /* Planet Sections as Cards */
+        .planet-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+
+        .planet-card {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .planet-card:hover {
+            transform: scale(1.05);
+        }
+
+        .planet-image {
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .planet-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 0 0 15px 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .planet-card:hover .planet-info {
+            opacity: 1;
+        }
+
+        /* Background Video with Parallax Effect */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            transform: translateZ(0);
+            will-change: transform;
+            perspective: 1000px;
+        }
+
+        /* Welcome Text */
+        .welcome-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        /* Audio Control Button */
+        .audio-control {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            z-index: 5;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #ffcc00;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .audio-control:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo"><img src="SpaceX logo.jpg" alt="SpaceX Logo"></div>
+        <nav>
+            <a href="#mercury">Mercury</a>
+            <a href="#venus">Venus</a>
+            <a href="#earth">Earth</a>
+            <a href="#mars">Mars</a>
+            <a href="#jupiter">Jupiter</a>
+            <a href="#saturn">Saturn</a>
+            <a href="#uranus">Uranus</a>
+            <a href="#neptune">Neptune</a>
+            <a href="#sun">Sun</a>
+            <a href="#moon">Moon</a>
+            <a href="#titan">Titan</a>
+            <a href="#blackhole">Black Hole</a>
+        </nav>
+    </div>
+    <!-- Background Video -->
+    <video class="video-background" muted autoplay id="backgroundVideo">
+        <source src="spacex2 - Made with Clipchamp.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Audio Control -->
+    <div class="audio-control" onclick="toggleAudio()">🔈 Audio On/Off</div>
+
+    <audio id="backgroundAudio" src="voice.mp3" preload="auto" autoplay muted></audio>
+
+    <!-- Welcome Text -->
+    <div class="welcome-text" id="welcomeText">Welcome to Space</div>
+
+    <!-- Planet Sections as Cards -->
+    <section id="mercury" class="planet-section">
+        <a href="mercury.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('mercury p.jpg');"></div>
+                <div class="planet-info">Mercury: Closest to the Sun, yet still mysterious.</div>
+            </div>
+        </a>
+    </section>
+    <section id="venus" class="planet-section">
+        <a href="venus.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('venus P.jpg');"></div>
+                <div class="planet-info">Venus: A world of scorching beauty and thick clouds.</div>
+            </div>
+        </a>
+    </section>
+    <section id="earth" class="planet-section">
+        <a href="earth.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('earth P.jpg');"></div>
+                <div class="planet-info">Earth: Our home with endless discoveries.</div>
+            </div>
+        </a>
+    </section>
+    <section id="mars" class="planet-section">
+        <a href="mars.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('mars P.jpg');"></div>
+                <div class="planet-info">Mars: The red planet hiding secrets under its dust.</div>
+            </div>
+        </a>
+    </section>
+    <section id="jupiter" class="planet-section">
+        <a href="jupiter.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('jupiter P.jpg');"></div>
+                <div class="planet-info">Jupiter: Giant of storms and swirling gas clouds.</div>
+            </div>
+        </a>
+    </section>
+    <section id="saturn" class="planet-section">
+        <a href="saturn.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('saturn P1.jpg');"></div>
+                <div class="planet-info">Saturn: Known for its iconic, shimmering rings.</div>
+            </div>
+        </a>
+    </section>
+    <section id="uranus" class="planet-section">
+        <a href="uranus.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('uranus P.jpg');"></div>
+                <div class="planet-info">Uranus: A tilted world shrouded in icy mysteries.</div>
+            </div>
+        </a>
+    </section>
+    <section id="neptune" class="planet-section">
+        <a href="naptune.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('naptune P.jpg');"></div>
+                <div class="planet-info">Neptune: Distant and dark with wild, intense storms.</div>
+            </div>
+        </a>
+    </section>
+    <section id="sun" class="planet-section">
+        <a href="sun.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('sun P.jpg');"></div>
+                <div class="planet-info">Sun: The star that powers our solar system.</div>
+            </div>
+        </a>
+    </section>
+    <section id="moon" class="planet-section">
+        <a href="moon.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('moon P.jpg');"></div>
+                <div class="planet-info">Moon: Earth's silent, glowing companion.</div>
+            </div>
+        </a>
+    </section>
+    <section id="titan" class="planet-section">
+        <a href="titan.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('titan P2.jpg');"></div>
+                <div class="planet-info">Titan: Saturn's mysterious, hazy moon.</div>
+            </div>
+        </a>
+    </section>
+    <section id="blackhole" class="planet-section">
+        <a href="blackhole.html">
+            <div class="planet-card">
+                <div class="planet-image" style="background-image: url('blackhole P.jpg');"></div>
+                <div class="planet-info">Black Hole: The universe's ultimate enigma.</div>
+            </div>
+        </a>
+    </section>
+    
+    <!-- Repeat for other planets, as in original code -->
+
+    <!-- JavaScript -->
+    <script>
+        const video = document.getElementById('backgroundVideo');
+        const welcomeText = document.getElementById('welcomeText');
+        const planetSections = document.querySelectorAll('.planet-section');
+        const audio = document.getElementById('backgroundAudio');
+    
+        // Hide welcome text after 5 seconds
+        setTimeout(() => {
+            if (!video.ended) welcomeText.style.display = 'none';
+        }, 5000);
+    
+        // Stop video at end and reveal planet sections
+        video.addEventListener('ended', () => {
+            video.pause();
+            welcomeText.style.display = 'none';
+            planetSections.forEach(section => section.style.display = 'flex');
+            playAudio(); // Try to play audio once video ends
+        });
+    
+        // Play/unmute audio if audio was previously muted
+        function playAudio() {
+            if (audio.muted) {
+                audio.muted = false;
+            }
+            audio.play().catch(error => {
+                console.log('Audio playback requires interaction:', error);
+            });
+        }
+    
+        // Toggle audio on/off with user interaction
+        function toggleAudio() {
+            audio.muted = !audio.muted;
+            document.querySelector('.audio-control').textContent = audio.muted ? "🔇 Audio Off" : "🔈 Audio On";
+    
+            // If unmuted, ensure playback starts
+            if (!audio.muted) {
+                audio.play().catch(error => {
+                    console.log('User interaction required to play audio:', error);
+                });
+            }
+        }
+    
+        // Smooth scroll for navigation
+        document.querySelectorAll('.header a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    
+   
+</body>
+</html>

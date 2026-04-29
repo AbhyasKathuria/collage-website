@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet blackhole</title>
+    <style>
+        /* General reset and base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Video Styling */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            background-color: rgba(10, 10, 10, 0.9); /* To improve text visibility */
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-size: 1.5em;
+            color: #ff6600;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeInUp 1.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .blackhole-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: url("blackhole.jpg") no-repeat center/cover;
+            border: 2px solid #ff6600;
+            border-radius: 50%;
+            animation: rotate 10s infinite linear;
+            transition: transform 0.5s;
+        }
+
+        .blackhole-image:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Facts Section */
+        .facts, .unknown-facts {
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 2s forwards;
+        }
+
+        .fact-card {
+            display: inline-block;
+            width: 200px;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #ffcc00;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .fact-card:hover {
+            background-color: #333;
+            transform: scale(1.05);
+        }
+
+        .fact-card.expanded {
+            background-color: #ff6600;
+            color: #0a0a0a;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(10, 10, 10, 0.9); /* To improve text visibility */
+            opacity: 0;
+            animation: fadeInUp 2.5s forwards;
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin: 0 10px;
+            color: #ff6600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffcc00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video class="background-video" autoplay loop muted>
+        <source src="spacex.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header>
+        <div class="logo">🌌 Space Explorer</div>
+        <h1>BlackHole</h1>
+    </header>
+
+    <section class="hero">
+        <h2>The Swiftest Planet — Discover the Secrets of Mercury</h2>
+        <div class="blackhole-image"></div>
+    </section>
+
+    <section class="facts">
+        <h3>Quick Facts</h3>
+        <div class="fact-card">Core Density: Essentially infinite</div>
+        <div class="fact-card">Event Horizon: Boundary where gravity becomes inescapable</div>
+        <div class="fact-card">Types: Stellar, Intermediate, Supermassive, Primordial</div>
+    </section>
+
+    <section class="unknown-facts">
+        <h3>Unknown Facts</h3>
+        <div class="fact-card">Time Dilation: Time slows near a black hole due to intense gravitational forces.</div>
+        <div class="fact-card">Singularity: At its core is a point of infinite density where known physics breaks down.</div>
+        <div class="fact-card">Not All Absorb: Black holes only consume matter that crosses the event horizon; they don’t “suck” everything nearby.</div>
+    </section>
+
+    <footer>
+        <p>Explore More</p>
+        <div class="social-icons">
+            <a href="home.html">🌐</a>
+            <a href="about us.html">📱</a>
+            <a href="game.html">🚀</a>
+        </div>
+    </footer>
+
+    <script>
+        // Example of adding interactivity to fact cards
+        document.querySelectorAll('.fact-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('expanded');
+                if (card.classList.contains('expanded')) {
+                    card.style.backgroundColor = '#ff6600';
+                    card.style.color = '#0a0a0a';
+                } else {
+                    card.style.backgroundColor = '#1a1a1a';
+                    card.style.color = '#ffcc00';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
